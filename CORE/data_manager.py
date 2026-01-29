@@ -1,6 +1,6 @@
 import json
 import os 
-from config import USERS_FILE, LOGS_FILE
+from core.config import USERS_FILE, LOGS_FILE
 
 #fonction interne verification si fichier n'existe pas
 def _ensure_file(path, default):
@@ -8,7 +8,7 @@ def _ensure_file(path, default):
         with open(path, "w", encoding="utf-8") as f:
             json.dump(default, f, indent=4)
 
-#foncfion chargement si fichier existe 
+#fonction chargement si fichier existe 
 def load_json(path, default):
     _ensure_file(path, default)
     with open(path, "r", encoding="utf-8") as f:

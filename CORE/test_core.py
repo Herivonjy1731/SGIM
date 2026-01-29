@@ -1,6 +1,8 @@
-from data_manager import load_json
-from config import USERS_FILE
+from core.data_manager import load_json
+from core.config import USERS_FILE
+from core.users import create_user, authenticate
 
 #creation de fichier users.json 
-users = load_json(USERS_FILE, [])
-print("Utilisateurs chargés :",users)
+print(create_user("admin","1234"))
+print(authenticate("admin","1234"))
+
