@@ -1,0 +1,29 @@
+from core.auth import authenticate
+
+current_user = None
+
+#fonction login 
+def login(username, password):
+    global current_user
+    user = authenticate(username, password)
+    if user:
+        current_user = user
+        print("connecté avec succès")
+        return True
+    else:
+        print("Identifiants incorrects")
+        return False
+    
+#fonction logout 
+def logout():
+    global current_user
+
+    if current_user:
+        current_user = None
+        print("Déconnecté")
+    else:
+        print("Aucun utilisateurs connecté")
+
+#fonction athentificated 
+def is_authenticated():
+    return current_user is not None
