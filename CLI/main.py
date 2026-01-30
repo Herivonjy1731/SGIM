@@ -32,7 +32,8 @@ def main():
 
         elif choix == 4:
             if is_authenticated:
-                print("utilisateur connecté :", current_user["username"])
+                user = get_current_user()
+                print("utilisateur connecté :", user["username"])
             else:
                 print("Aucun utilisateur connecté")
             

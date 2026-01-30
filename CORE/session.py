@@ -6,8 +6,12 @@ current_user = None
 def login(username, password):
     global current_user
     user = authenticate(username, password)
+
+    print("DEBUG authenticate returne :", user)
+
     if user is not None:
         current_user = user
+        print("DEBUG current_user = ", current_user)
         print("connecté avec succès")
         return True
     else:
@@ -17,7 +21,6 @@ def login(username, password):
 #fonction logout 
 def logout():
     global current_user
-
     if current_user:
         current_user = None
         print("Déconnecté")
