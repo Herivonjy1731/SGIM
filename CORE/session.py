@@ -6,7 +6,7 @@ current_user = None
 def login(username, password):
     global current_user
     user = authenticate(username, password)
-    if user:
+    if user is not None:
         current_user = user
         print("connecté avec succès")
         return True
@@ -27,3 +27,7 @@ def logout():
 #fonction athentificated 
 def is_authenticated():
     return current_user is not None
+
+#fonction get_session 
+def get_current_user():
+    return current_user 

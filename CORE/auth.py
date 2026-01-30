@@ -9,4 +9,4 @@ def authenticate(username, password):
         if user["username"] == username and user["password"] == password_hash:
             return True, user 
     
-    return False, "Identifiants incorrects"
+    return None 

@@ -1,5 +1,5 @@
 from core.users import create_user
-from core.session import login, logout, is_authenticated, current_user
+from core.session import login, logout, is_authenticated, get_current_user
 
 #gestion dde menu 
 def main():
@@ -31,7 +31,7 @@ def main():
             logout()
 
         elif choix == 4:
-            if current_user is not None:
+            if is_authenticated:
                 print("utilisateur connecté :", current_user["username"])
             else:
                 print("Aucun utilisateur connecté")
